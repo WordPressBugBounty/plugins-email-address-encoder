@@ -3,9 +3,9 @@ Contributors: tillkruess
 Donate link: https://github.com/sponsors/tillkruss
 Tags: spam, protection, crawler, block, encryption
 Requires at least: 2.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 5.3
-Stable tag: 1.0.25
+Stable tag: 1.0.26
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -71,6 +71,11 @@ You can use the "Page Scanner" found under _Settings -> Email Encoder_ to see wh
 4. [Premium] Phone number protection using polymorphous ROT47/CSS
 
 == Changelog ==
+
+= 1.0.26 =
+
+* Fixed a stored XSS vulnerability in the `[encode]` shortcode
+* Added missing text domain to a translatable string
 
 = 1.0.25 =
 
