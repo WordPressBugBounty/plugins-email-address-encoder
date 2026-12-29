@@ -3,7 +3,7 @@
 Plugin Name: Email Address Encoder
 Plugin URI: https://encoder.till.im/
 Description: A lightweight plugin that protects email addresses from email-harvesting robots by encoding them into decimal and hexadecimal entities.
-Version: 1.0.26
+Version: 1.0.27
 Author: Till Krüss
 Author URI: https://till.im/
 Text Domain: email-address-encoder
@@ -20,12 +20,15 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 if ( ! defined( 'EAE_FILTER_PRIORITY' ) ) {
     define(
         'EAE_FILTER_PRIORITY',
-        (integer) get_option( 'eae_filter_priority', 1000 )
+        (int) get_option( 'eae_filter_priority', 1000 )
     );
 }
 
 /**
  * Define regular expression constant, unless it has already been defined.
+ *
+ * `(*SKIP)` resumes a failed match after the local part, instead of
+ * retrying inside it, which would take quadratic time on long runs.
  */
 if ( ! defined( 'EAE_REGEXP' ) ) {
     define(
@@ -35,6 +38,7 @@ if ( ! defined( 'EAE_REGEXP' ) ) {
             (?:
                 [-!#$%&*+/=?^_`.{|}~\w\x80-\xFF]+
             )
+            (*SKIP)
             \@
             (?:
                 [-a-z0-9\x80-\xFF]+(\.[-a-z0-9\x80-\xFF]+)*\.[a-z]+

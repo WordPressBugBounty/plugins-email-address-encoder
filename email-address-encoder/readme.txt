@@ -5,7 +5,7 @@ Tags: spam, protection, crawler, block, encryption
 Requires at least: 2.0
 Tested up to: 7.2
 Requires PHP: 5.3
-Stable tag: 1.0.26
+Stable tag: 1.0.27
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -72,6 +72,11 @@ You can use the "Page Scanner" found under _Settings -> Email Encoder_ to see wh
 
 == Changelog ==
 
+= 1.0.27 =
+
+* Fixed a denial of service vulnerability in email address matching
+* Fixed PHP 8.6 deprecation notices
+
 = 1.0.26 =
 
 * Fixed a stored XSS vulnerability in the `[encode]` shortcode
@@ -84,7 +89,7 @@ You can use the "Page Scanner" found under _Settings -> Email Encoder_ to see wh
 = 1.0.24 =
 
 * Added `class` attribute to `[encode]` shortcode
-* Prevent CSRF to flush page caches
+* Fixed CSRF vulnerability that allowed flushing page caches
 
 = 1.0.23 =
 
